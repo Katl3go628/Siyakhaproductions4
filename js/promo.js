@@ -95,6 +95,8 @@
   var closeButton = null;
   var inquireButton = null;
   var previousOverflow = '';
+  var previousFocus = null;
+  var popupScrollY = 0;
   function closePopup() {
     if (!section || !section.classList.contains('promo-popup-open')) return;
     section.classList.remove('promo-popup-open');
@@ -102,7 +104,11 @@
     section.removeAttribute('aria-modal');
     section.removeAttribute('tabindex');
     document.body.style.overflow = previousOverflow;
-    if (inquireButton) inquireButton.focus();
+    if (closeButton) closeButton.hidden = true;
+    if (previousFocus && previousFocus !== document.body && document.contains(previousFocus) && typeof previousFocus.focus === 'function') {
+      try { previousFocus.focus({ preventScroll: true }); } catch (error) { previousFocus.focus(); }
+    }
+    window.scrollTo(window.scrollX, popupScrollY);
   }
   function updateCountdown() {
     if (!section) return;
@@ -190,6 +196,8 @@
     section.appendChild(wrap);
     mount.appendChild(section);
     previousOverflow = document.body.style.overflow;
+    previousFocus = document.activeElement;
+    popupScrollY = window.scrollY;
     document.body.style.overflow = 'hidden';
     closeButton.focus();
     section.addEventListener('click', function (event) {
