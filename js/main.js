@@ -43,6 +43,7 @@
   var hero = document.getElementById('hero');
   if (hero) {
     var video = hero.querySelector('video');
+    var skipButton = hero.querySelector('.hero-skip-intro');
     var slides = hero.querySelectorAll('.slide');
     var idx = 0, timer = null;
     var setLight = function (on) {
@@ -92,6 +93,15 @@
       if (idx >= slides.length) showVideo();
       else { showSlide(idx); schedule(); }
     };
+    if (skipButton) {
+      skipButton.addEventListener('click', function () {
+        if (video) {
+          video.pause();
+          try { video.currentTime = 0; } catch (error) { /* Metadata may not be ready; the paused video stays hidden. */ }
+        }
+        startPhotos();
+      });
+    }
     if (video) {
       video.addEventListener('ended', startPhotos);
       video.addEventListener('error', startPhotos);
