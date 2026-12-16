@@ -127,7 +127,7 @@
     var message = el('div', 'cookie-consent-message');
     message.appendChild(el('h2', null, 'Your cookie preferences'));
     message.lastChild.id = 'cookie-consent-title';
-    message.appendChild(el('p', null, 'Essential storage is always available where needed. Choose whether to allow optional analytics, functional and advertising technologies. You can change your choice later in Cookie preferences.'));
+    message.appendChild(el('p', null, 'Essential cookies keep the site working. Choose whether to allow optional analytics, functional and advertising cookies. You can change this later.'));
     var policyPage = /\/(privacy-policy|terms-and-conditions|cookie-policy)(\/|\/index\.html)?$/.test(window.location.pathname);
     var policyLink = el('a', null, 'Read our Cookie Policy');
     policyLink.href = (policyPage ? '../' : '') + 'cookie-policy/';
